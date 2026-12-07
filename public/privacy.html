@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04070c">
+<meta name="description" content="What One Drop does with your microphone, your location and your device.">
+<title>One Drop · privacy</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300; font-display: swap;
+    src: url(fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap;
+    src: url(fonts/cormorant-garamond-latin-300-italic.woff2) format('woff2'); }
+  html { background: #04070c; }
+  body {
+    margin: 0; color: rgba(222, 236, 246, 0.86);
+    font: 300 18px/1.65 'Cormorant Garamond', Georgia, serif;
+    padding: max(48px, env(safe-area-inset-top)) 24px max(56px, env(safe-area-inset-bottom));
+  }
+  main { max-width: 34em; margin: 0 auto; }
+  h1 { font-weight: 300; font-style: italic; letter-spacing: 0.16em; font-size: 30px; margin: 0 0 6px; color: rgba(236, 246, 252, 0.95); }
+  .when { letter-spacing: 0.22em; font-size: 12px; text-transform: uppercase; opacity: 0.5; margin: 0 0 40px; }
+  h2 { font-weight: 300; font-style: italic; letter-spacing: 0.1em; font-size: 21px; margin: 38px 0 8px; color: rgba(236, 246, 252, 0.95); }
+  p, li { margin: 0 0 12px; }
+  ul { padding-left: 1.1em; margin: 0 0 12px; }
+  a { color: rgba(170, 220, 245, 0.95); text-underline-offset: 3px; }
+  .back { display: inline-block; margin-top: 44px; letter-spacing: 0.14em; font-style: italic; text-decoration: none;
+    border: 1px solid rgba(200, 226, 240, 0.32); border-radius: 22px; padding: 9px 20px; color: rgba(236, 246, 252, 0.95); }
+  .back:focus-visible { outline: 1px solid rgba(220, 240, 250, 0.7); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>privacy</h1>
+  <p class="when">One Drop &middot; 7 December 2026</p>
+
+  <p>One Drop has no server of its own and no accounts. Nothing you do in it is sent to me, and there is nowhere for it to be kept if it were. This page says plainly what the piece does touch, and why.</p>
+
+  <h2>the microphone</h2>
+  <p>One Drop asks for the microphone only when you hold a finger still on open water, or in the hollow, where it listens to sing back. What it hears is never uploaded. It stays inside the open page, on your device, and is gone when you close it, unless you choose to save it yourself from <em>what you have left</em> in the chart.</p>
+
+  <h2>your location</h2>
+  <p>To let the weather on the water follow the weather where you are, One Drop asks for your location. If you allow it, your position is rounded to about ten kilometres and sent to <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, a free weather service, to ask whether it is raining. Nothing else goes with it: no name, no account, no identifier. One Drop keeps nothing of the answer beyond the next twenty minutes. If you say no, the water keeps its own weather and nothing else changes.</p>
+
+  <h2>keep a ripple</h2>
+  <p>Recording what you see and hear happens on your device. The file goes only where you send it, through your own share sheet or download, and nowhere else.</p>
+
+  <h2>what your device remembers</h2>
+  <p>So that the water is as you left it, your browser keeps a few small things on your device:</p>
+  <ul>
+    <li>whether the sound and the ambient water are on or off</li>
+    <li>whether you have seen the cards that open the piece</li>
+    <li>where you have placed leaves, stones and rocks, and what you have lifted out of the water</li>
+    <li>how you like the list in <em>what you have left</em> sorted</li>
+  </ul>
+  <p>None of it leaves your device. Clearing this site's data in your browser settings erases all of it. One Drop sets no cookies.</p>
+
+  <h2>who else is involved</h2>
+  <p>The piece is hosted by <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>, which, like any host, sees the ordinary details of a request to load a page. The typeface and every sound are served from the same place as the piece itself. Open-Meteo, for the weather, is the only other service it talks to.</p>
+
+  <h2>changes</h2>
+  <p>If this page changes, the date at the top changes with it.</p>
+
+  <a class="back" href="./">back to the water</a>
+</main>
+</body>
+</html>

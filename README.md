@@ -300,6 +300,8 @@ Cloudflare config, `serve.py`, this file — is plumbing, and is never served.
 - `public/src/story.js`  the cycle: the eight stages and what each does to the water
 - `public/src/creek.js`  the creek: the rocks, the surge, and what each one rings
 - `public/src/names.js`  the naming of water: the index, and what each kind is
+- `public/privacy.html`, `public/404.html`  what the piece does with your mic and location; and where a wrong address lands
+- `public/fonts/`  the typeface, served from here, with its license
 - `public/src/guide.js`  the way in: the cards a first visit sees
 - `public/src/snow.js`  the snowfield: how a flake is grown, and how its shape becomes its chord
 - `public/src/ice.js`  the ice: how a crack runs and branches, and the holes you melt
@@ -317,6 +319,30 @@ The recordings in `audio/` are compressed copies of commercial sample-pack
 material, used here as the voice of the piece. They are published with it so the
 work runs, not as a sample library: please do not lift them for your own
 projects. The code is another matter and you are welcome to it.
+
+## Privacy, sharing and the first few seconds
+
+There is a plain privacy page at `/privacy`, linked from the opening screen and
+from the chart, and it is meant to stay true: every line in it was checked
+against the code. One Drop has no server of its own. The microphone recording
+never leaves the page; location goes to Open-Meteo rounded to about ten
+kilometres, which is enough to know whether it is raining and not enough to know
+where anyone is. The typeface, Cormorant Garamond, is served from `public/fonts`
+under its Open Font License rather than from Google, so loading the piece asks
+nothing of anyone else. If you change what the piece collects or who it talks
+to, change the page and its date in the same commit.
+
+A link to One Drop unfurls with `public/share.jpg`, a real frame of the water
+rendered by the app itself. The `og:` tags in `index.html` carry the full
+address, so they need updating if the piece moves to another domain.
+
+Sound no longer waits for everything. It is ready as soon as the graph is built
+and the first drop has downloaded, the small drops arriving first, and the beds
+follow behind. On a throttled 3G connection the first sound went from about six
+seconds to under a second and a half; on anything slower, the water says *the
+water is still arriving* until there is something to hear.
+
+An address that leads nowhere gets `public/404.html`.
 
 ## When the phone takes the GPU away
 

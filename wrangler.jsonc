@@ -12,6 +12,9 @@
   "name": "one-drop",
   "compatibility_date": "2026-11-13",
   "assets": {
-    "directory": "./public/"
+    "directory": "./public/",
+    // an address that leads nowhere gets public/404.html, with a real 404,
+    // instead of the empty page it used to get
+    "not_found_handling": "404-page"
   }
 }

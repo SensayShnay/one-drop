@@ -182,8 +182,11 @@ function askTheSky(now) {
   real.next = now + 20 * 60 * 1000;                 // no more than every twenty minutes
   navigator.geolocation.getCurrentPosition(pos => {
     const { latitude: la, longitude: lo } = pos.coords;
-    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(2)}` +
-          `&longitude=${lo.toFixed(2)}&current=precipitation,weather_code`)
+    // Rounded to one decimal place, about ten kilometres: plenty to know whether
+    // it is raining, and nowhere near enough to know where someone is. It was
+    // two places, about one kilometre, which was more than the weather needed.
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(1)}` +
+          `&longitude=${lo.toFixed(1)}&current=precipitation,weather_code`)
       .then(r => r.ok ? r.json() : null)
       .then(d => {
         const c = d && d.current; if (!c) return;
@@ -250,6 +253,19 @@ async function unlockSound() {
     await sound.wake();
     sound.hit(0.95, wakePan);
     sound.startSequencer(onStep);
+    // On a slow connection the first drops may still be on their way. Say so in
+    // a word rather than leave the water mute, and take the word away the
+    // moment there is something to hear.
+    if (!sound.heard) {
+      const st = document.getElementById('status');
+      st.textContent = 'the water is still arriving';
+      st.style.opacity = 0.6;
+      const wait = setInterval(() => {
+        if (!sound.heard) return;
+        clearInterval(wait);
+        if (st.textContent === 'the water is still arriving') { st.style.opacity = 0; st.textContent = ''; }
+      }, 250);
+    }
   } catch (err) {
     console.error('sound failed to start', err);
     soundStarted = false;
@@ -860,6 +876,8 @@ function drawMap() {
   // the cycle belongs here too: it is something to go and do, like the rest
   link('cycleopen', 'the cycle', () => { setMap(false); story.begin(); });
   link('guideopen', 'how it works', () => { setMap(false); guide.start(false); });
+  // in a new tab: leaving this page would take any sounds left on the water with it
+  link('privacyopen', 'privacy', () => { window.open('privacy.html', '_blank', 'noopener'); });
   plate.appendChild(links);
 }
 

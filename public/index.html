@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="description" content="A tribute to water. A dark abstract surface, ripples you touch, and sounds that answer.">
+<!-- How a link to this looks when it is sent or posted. These have to be
+     full addresses, so if One Drop moves to another domain they move with it. -->
+<link rel="canonical" href="https://one-drop.sheneurmenaker.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Drop">
+<meta property="og:title" content="One Drop">
+<meta property="og:description" content="A tribute to water. A dark abstract surface, ripples you touch, and sounds that answer.">
+<meta property="og:url" content="https://one-drop.sheneurmenaker.workers.dev/">
+<meta property="og:image" content="https://one-drop.sheneurmenaker.workers.dev/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ripples spreading across dark water, with the words one drop: a tribute to water, touch it and it answers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One Drop">
+<meta name="twitter:description" content="A tribute to water. A dark abstract surface, ripples you touch, and sounds that answer.">
+<meta name="twitter:image" content="https://one-drop.sheneurmenaker.workers.dev/share.jpg">
 <meta name="theme-color" content="#04070c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,9 +30,18 @@
 <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
 <link rel="manifest" href="/manifest.webmanifest">
 <title>One Drop</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Cormorant Garamond, served from here rather than from Google, so a visit
+     asks nothing of anyone else. Open Font License: fonts/OFL.txt. */
+  @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300; font-display: swap;
+    src: url(fonts/cormorant-garamond-latin-ext-300-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300; font-display: swap;
+    src: url(fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap;
+    src: url(fonts/cormorant-garamond-latin-ext-300-italic.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap;
+    src: url(fonts/cormorant-garamond-latin-300-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
   :root { --bg: #04070c; }
   html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; overscroll-behavior: none; }
   body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -27,6 +52,14 @@
     font-family: 'Cormorant Garamond', Georgia, serif; color: rgba(214, 226, 236, 0.72);
   }
   #veil.gone { opacity: 0; }
+  #veilprivacy {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 6px);
+    font: italic 14px 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.16em;
+    color: rgba(214, 226, 236, 0.5); text-decoration: none; padding: 10px 14px;
+    pointer-events: auto;
+  }
+  #veil.gone #veilprivacy, body.guiding #veilprivacy { pointer-events: none; opacity: 0; }
   #veil h1 { font-weight: 300; font-style: italic; letter-spacing: 0.18em; font-size: clamp(22px, 4.5vw, 34px); margin: 0; }
   #veil p { font-weight: 300; letter-spacing: 0.3em; font-size: 11px; text-transform: uppercase; opacity: 0.55; margin: 18px 0 0; }
   #seq {
@@ -502,6 +535,16 @@
     border: 1px solid rgba(180, 206, 224, 0.3); cursor: pointer; opacity: 0.7;
     background: rgba(5, 9, 13, 0.8);
   }
+  /* a word from the water when something is not right yet: still arriving,
+     gone still for a moment. Quiet, centred, and gone as soon as it can be. */
+  #status {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(max(22px, env(safe-area-inset-bottom)) + 8px);
+    font: italic 15px 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.1em;
+    color: rgba(222, 236, 246, 0.9); white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity 1.2s ease; z-index: 30;
+  }
+
   /* ---------- the way in: a few cards the first time ---------- */
   #veil > div { transition: opacity 0.9s ease; }
   body.guiding #veil > div { opacity: 0; }
@@ -861,7 +904,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="veil"><div><h1>one drop</h1><p>touch the water</p></div></div>
+<div id="veil"><div><h1>one drop</h1><p>touch the water</p></div><a id="veilprivacy" href="privacy.html" target="_blank" rel="noopener">privacy</a></div>
 <div id="guide"></div>
 <svg id="surge"></svg>
 <div id="rocks"></div>
@@ -900,7 +943,7 @@
 <div id="deepp"></div>
 <div id="seqhelp">tap the grid to lay down a rhythm &middot; tap a row&rsquo;s name on the left to change what it plays<br>press play to set it going &middot; the dials below set tempo, swing, echo, chorus and drift</div>
 <div id="compass"></div>
-<div id="status" style="position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));font:11px system-ui;color:#6c8;opacity:0;pointer-events:none"></div>
+<div id="status" role="status" aria-live="polite"></div>
 <div id="err">This piece needs WebGL2 with floating point textures. Try a newer browser.</div>
 <script type="module" src="./src/main.js"></script>
 </body>

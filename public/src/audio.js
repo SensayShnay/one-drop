@@ -151,12 +151,29 @@ export class Sound {
     this.echoFilt.connect(this.echoFb).connect(this.echoDelay);
     this.echoFilt.connect(this.echoWet).connect(this.master);
 
-    // one missing file should not take the rest of the water down with it
-    const hitNames = [...new Set(Object.values(HITS).flat())];
-    await Promise.all(hitNames.map(n => this.load(n).catch(e => console.warn('sound:', e.message))));
+    // Sound is ready the moment the graph exists. Anything not yet downloaded is
+    // simply skipped when asked for, so there is nothing to wait for. It used to
+    // wait for every one of the short drops to arrive, and then for the cove's
+    // bed as well, before even the touch that woke it was heard: on a phone
+    // with one bar that was ten seconds of silent water and no word as to why.
     this.ready = true;
+    const hitNames = [...new Set(Object.values(HITS).flat())];
+    // the small drops first, since they are what a touch asks for most
+    const order = [...HITS.small, ...HITS.tiny, ...HITS.medium, ...HITS.big].filter((n, i, a) => a.indexOf(n) === i);
+    const hits = order.map(n => this.load(n).catch(e => { console.warn('sound:', e.message); return null; }));
+    this.hitsDone = Promise.all(hits);
+    // Wait for the first one only, and not for long, so the waking touch is heard.
+    await Promise.race([
+      new Promise(r => hits.forEach(h => h.then(b => { if (b) r(); }))),
+      new Promise(r => setTimeout(r, 4000)),
+    ]);
 
-    // layers trickle in: cove first so the opening isn't silent, then the rest
+    // the beds trickle in behind, cove first so the opening is not bare
+    this.loadBeds();
+  }
+
+  async loadBeds() {
+    await this.hitsDone;
     await this.load(LAYERS.cove.file).catch(e => console.warn('sound:', e.message));
     this.startLayer('cove');
     const every = Object.values(LAYERS).flatMap(l => l.files || [l.file]);
@@ -190,9 +207,16 @@ export class Sound {
   hit(strength, pan = 0) {
     if (!this.ready) return;
     const fam = strength < 0.18 ? 'tiny' : strength < 0.42 ? 'small' : strength < 0.75 ? 'medium' : 'big';
-    const names = HITS[fam];
+    // whichever of this family has arrived; while the rest are still on their
+    // way, any drop at all is better than a silent touch
+    let names = HITS[fam].filter(n => this.buffers.has(n));
+    if (!names.length) names = Object.values(HITS).flat().filter(n => this.buffers.has(n));
+    if (!names.length) return;
     this.play(names[Math.floor(Math.random() * names.length)], 0.25 + strength * 0.6, pan, 0.85 + Math.random() * 0.3 - strength * 0.15);
   }
+
+  // has any drop arrived yet? the water says so while it waits
+  get heard() { return Object.values(HITS).flat().some(n => this.buffers.has(n)); }
 
   play(name, gain = 0.5, pan = 0, rate = 1, dest = null) {
     const buf = this.buffers.get(name); if (!buf) return;
@@ -265,7 +289,11 @@ export class Sound {
     out.connect(L.dry ? this.master : (this.ambientBus || this.master));
     let next = ctx.currentTime + 0.05;
     const schedule = () => {
-      const buf = this.buffers.get(pool[(Math.random() * pool.length) | 0]);
+      // only from what actually arrived: one missing file in a set of three used
+      // to throw here and stop the loop for good
+      const have = pool.filter(n => this.buffers.has(n));
+      if (!have.length) return;
+      const buf = this.buffers.get(have[(Math.random() * have.length) | 0]);
       const xf = Math.min(3, buf.duration * 0.25);
       const len = buf.duration - xf;
       const src = ctx.createBufferSource(); src.buffer = buf;
